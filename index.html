@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Angsuran Mobil</title>
+</head>
+<body>
+    <h3>KONTRAK IMS Finance</h3>
+    <table border="1">
+        <tr><th>KONTRAKNO</th><th>CLIENT NAME</th><th>OTR</th></tr>
+        <tr><td>AGR00001</td><td>SUGUS</td><td>240.000.000</td></tr>
+    </table>
+    
+    <p><strong>DP (20%):</strong> <span id="dp">48.000.000</span></p>
+    <p><strong>Pokok Pinjaman:</strong> <span id="principal">192.000.000</span></p>
+    <p><strong>Tenor:</strong> 18 bulan (1,5 tahun)</p>
+    <p><strong>Angsuran per Bulan:</strong> <span id="monthly">10.666.667</span></p>
+
+    <script>
+        const otr = 240000000;
+        const dpPercent = 0.20;
+        const dp = otr * dpPercent;
+        const principal = otr - dp;
+        const tenureMonths = 1.5 * 12;
+        const monthlyPayment = principal / tenureMonths;
+
+        document.getElementById('dp').textContent = dp.toLocaleString();
+        document.getElementById('principal').textContent = principal.toLocaleString();
+        document.getElementById('monthly').textContent = Math.round(monthlyPayment).toLocaleString();
+    </script>
+</body>
+</html>
